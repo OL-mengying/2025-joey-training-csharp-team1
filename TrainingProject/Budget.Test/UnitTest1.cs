@@ -24,16 +24,6 @@ public class BudgetManagerTests
         Assert.AreEqual(1420, result);
     }
 }
-public class Budget
-{
-    public string YearMonth { get; set; }
-    public decimal Amount { get; set; }
-}
-
-public interface IBudgetRepo
-{
-    List<Budget> GetAll();
-}
 public class BudgetManager
 {
     private readonly IBudgetRepo _repo;
@@ -52,7 +42,7 @@ public class BudgetManager
         {
             var ym = date.ToString("yyyyMM");
             var budget = budgets.FirstOrDefault(b => b.YearMonth == ym);
-            if (budget != null && DateTime.TryParseExact(ym + "01", "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out var firstDay))
+            if (budget != null)
             {
                 var daysInMonth = DateTime.DaysInMonth(date.Year, date.Month);
                 var dailyAmount = budget.Amount / daysInMonth;
@@ -61,4 +51,14 @@ public class BudgetManager
         }
         return total;
     }
+}
+public class Budget
+{
+    public string YearMonth { get; set; }
+    public decimal Amount { get; set; }
+}
+
+public interface IBudgetRepo
+{
+    List<Budget> GetAll();
 }
