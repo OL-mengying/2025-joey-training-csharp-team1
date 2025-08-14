@@ -1,18 +1,18 @@
 using NSubstitute;
 using NUnit.Framework;
+
 namespace Budget.Test;
 
-[TestFixture]
 public class BudgetManagerTests
 {
     [Test]
-    public void QueryTotalAmount_CalculatesCorrectly()
+    public void QueryTotalAmount_CorrectAmount_WithDifferentBudgets()
     {
         var repo = Substitute.For<IBudgetRepo>();
         repo.GetAll().Returns(new List<Budget>
         {
             new Budget { YearMonth = "202507", Amount = 310 },
-            new Budget { YearMonth = "202508", Amount = 310 }
+            new Budget { YearMonth = "202508", Amount = 3100 }
         });
 
         var manager = new BudgetManager(repo);
@@ -21,10 +21,7 @@ public class BudgetManagerTests
 
         var result = manager.QueryTotalAmount(startDate, endDate);
 
-        // 2025/7/30~2025/7/31: 2天, 202507有31天, 每天10元
-        // 2025/8/1~2025/8/14: 14天, 202508有31天, 每天10元
-        // 共16天, 10元/天, 共160元
-        Assert.AreEqual(160, result);
+        Assert.AreEqual(1420, result);
     }
 }
 public class Budget
