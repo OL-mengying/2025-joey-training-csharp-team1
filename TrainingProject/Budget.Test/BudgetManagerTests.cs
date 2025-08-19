@@ -16,7 +16,7 @@ public class BudgetManagerTests
     }
 
     [Test]
-    public void QueryTotalAmount_Input629To814_ReturnsCorrectAmount()
+    public void QueryTotalAmount_GivenDataRange_ShouldReturnsCorrectAmount()
     {
         // Arrange
         SetUpRepoGetAllMethod();
